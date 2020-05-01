@@ -1,4 +1,6 @@
-Welcome to the team-project-team_5 wiki!
+# FoodWeek
 
-# Name Brainstorming
+Ease your daily cooking with our food planer and schedule
+
+### Name Brainstorming
 ![Brainstorming](images/Name_Brainstorming.png)
