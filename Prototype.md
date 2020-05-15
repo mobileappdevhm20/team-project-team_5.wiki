@@ -10,3 +10,4 @@ There might be some changes later for improving navigation and interaction.
 - "#E0E0E0" Grey (Background)
 - "#4CAF50" Darker Green (TabBar)
 - "#2C98F0" King Blue (FabActionButton, ListItems)
+- "#FF0000" Red (Blacklisted Ingredients)
