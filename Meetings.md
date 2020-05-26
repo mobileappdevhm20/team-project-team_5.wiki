@@ -12,3 +12,5 @@
   * discuss values for styling, dimensions etc.
   * add image url to recipe
   * discuss mock values
+  * discuss developer fragment (to create recipes & plans easily)  
+    that would simplify the work extreme 
