@@ -7,3 +7,8 @@
 * 08.05 11:30
   * [ ] Finish prototype
   * [ ] Finalize assignment
+* 29.05 11:30  
+  open todo's:
+  * discuss values for styling, dimensions etc.
+  * add image url to recipe
+  * discuss mock values
