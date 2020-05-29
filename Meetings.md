@@ -8,7 +8,6 @@
   * [x] Finish prototype
   * [x] Finalize assignment
 * 29.05 11:30  
-  open todo's:
   * [x] discuss values for styling, dimensions etc.
     * added an issue in backlog to merge
   * [x] Model adjustments
