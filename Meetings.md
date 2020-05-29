@@ -5,8 +5,8 @@
   * [x] Think about prototype and storyboard
   * [x] Get familiar with Figma and Git (Git-Flow)
 * 08.05 11:30
-  * [ ] Finish prototype
-  * [ ] Finalize assignment
+  * [x] Finish prototype
+  * [x] Finalize assignment
 * 29.05 11:30  
   open todo's:
   * discuss values for styling, dimensions etc.
