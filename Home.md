@@ -1,5 +1,15 @@
 # FoodWeek
 
+## Team Lead
+
+[Anton Saatze](https://github.com/Tosaa)
+
+## Tech Lead
+
+[Anton Saatze](https://github.com/Tosaa)
+
+## Overview
+
 Ease your daily cooking with our food planer and schedule
 * Create recipe plans
 * Subscribe to recipe plans and assign them to weeks
