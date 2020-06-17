@@ -1,0 +1,836 @@
+{
+	"info": {
+		"_postman_id": "cda1f1a7-ff51-4e4b-a0fe-b3bc1521a80a",
+		"name": "Mobile_Apps",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create recipe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "564d32c3-09cf-4ea1-923e-2e17320e34f3",
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"postman.setEnvironmentVariable(\"recipeId\", jsonData.recipeId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Example recipe\",\n  \"description\": \"This is the very first recipe!\",\n  \"image\": \"https://www.bbcgoodfood.com/sites/default/files/recipe-collections/collection-image/2013/05/spaghetti-puttanesca_1.jpg\",\n  \"ingredients\": [\n    {\n      \"ingredient\": {\n        \"name\": \"Spaghetti\"\n      },\n      \"measure\": \"100g\"\n    }\n  ],\n  \"steps\": [\"Prepare spaghetti\", \"Eat spaghetti\"],\n  \"labels\": [\"Italian\", \"Awesome\"]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/recipes",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"recipes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create recipe Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "10f77276-daa8-4b47-8a83-83912f15af54",
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"postman.setEnvironmentVariable(\"recipeId\", jsonData.recipeId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Example recipe\",\n  \"description\": \"This is the very first recipe!\",\n  \"image\": \"https://www.bbcgoodfood.com/sites/default/files/recipe-collections/collection-image/2013/05/spaghetti-puttanesca_1.jpg\",\n  \"ingredients\": [\n    {\n      \"ingredient\": {\n        \"name\": \"Spaghetti\"\n      },\n      \"measure\": \"100g\"\n    }\n  ],\n  \"steps\": [\"Prepare spaghetti\", \"Eat spaghetti\"],\n  \"labels\": [\"Italian\", \"Awesome\"]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/recipes",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"recipes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Recipe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "fe872a39-18f8-4a7c-828e-83bb7c67dc7d",
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"postman.setEnvironmentVariable(\"recipeId\", jsonData.recipeId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"My first recipe (Update)\",\n  \"description\": \"Awesome recipe\",\n  \"image\": \"Awesome URL\",\n  \"ingredients\": [\n    {\n      \"ingredient\": {\n        \"name\": \"My first ingredient\"\n      },\n      \"measure\": \"100g\"\n    },\n    {\n      \"ingredient\": {\n        \"name\": \"My second ingredient\"\n      },\n      \"measure\": \"200 tbsp\"\n    }\n  ],\n  \"steps\": [\"First step\", \"Second step\"],\n  \"labels\": [\"Chicken\", \"Awesome\"]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/recipes/{{recipeId}}",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"recipes",
+						"{{recipeId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all recipes",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/recipes?size=5",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"recipes"
+					],
+					"query": [
+						{
+							"key": "search",
+							"value": "sipe",
+							"disabled": true
+						},
+						{
+							"key": "size",
+							"value": "5"
+						},
+						{
+							"key": "sort",
+							"value": "recipeId,desc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "All Ingredients",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://{{host}}/ingredients?size=20&page=0",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"ingredients"
+					],
+					"query": [
+						{
+							"key": "size",
+							"value": "20"
+						},
+						{
+							"key": "page",
+							"value": "0"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create mealplan",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "0e0f8174-9dda-4009-b032-bb5cb7309ace",
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"postman.setEnvironmentVariable(\"planId\", jsonData.planId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "user",
+						"value": "Daniel",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"First MealPlan\",\n  \"description\": \"Description of first plan\",\n  \"imageURL\": \"string\",\n  \"creator\": {\n    \"userId\": \"Daniel\",\n    \"username\": \"DJ\"\n  },\n  \"draft\": true,\n  \"meals\": [\n    {\n      \"day\": \"FRIDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": {{recipeId}}\n      }\n    }\n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/mealplans",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"mealplans"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get one MealPlan",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "52f1e2e1-0f52-4095-a9a1-22610fe001c0",
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"postman.setEnvironmentVariable(\"planId\", jsonData.planId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/mealplans/{{planId}}",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"mealplans",
+						"{{planId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update mealplan",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"First Plan\",\n  \"description\": \"Description of first plan\",\n  \"imageURL\": \"string\",\n  \"draft\": true,\n  \"meals\": [\n    {\n      \"day\": \"MONDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": {{recipeId}}\n      }\n    }\n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/mealplans/{{planId}}",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"mealplans",
+						"{{planId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all mealplans",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/mealplans?size=5&page=0",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"mealplans"
+					],
+					"query": [
+						{
+							"key": "size",
+							"value": "5"
+						},
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "sort",
+							"value": "title,asc",
+							"disabled": true
+						},
+						{
+							"key": "search",
+							"value": "Healthy",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete recipe",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"My first recipe\",\n  \"description\": \"Awesome recipe\",\n  \"ingredients\": [\n    {\n      \"ingredient\": {\n        \"name\": \"My first ingredient\"\n      },\n      \"amount\": 10,\n      \"scale\": \"MILLILITRE\"\n    }\n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/recipes/{{recipeId}}",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"recipes",
+						"{{recipeId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete meal plan",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"My first recipe\",\n  \"description\": \"Awesome recipe\",\n  \"ingredients\": [\n    {\n      \"ingredient\": {\n        \"name\": \"My first ingredient\"\n      },\n      \"amount\": 10,\n      \"scale\": \"MILLILITRE\"\n    }\n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/mealplans/{{planId}}",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"mealplans",
+						"{{planId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all users",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/users?size=5",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"users"
+					],
+					"query": [
+						{
+							"key": "size",
+							"value": "5"
+						},
+						{
+							"key": "sort",
+							"value": "recipeId,desc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/users/Daniel",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"users",
+						"Daniel"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "recipeId,desc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get subscribed meal plans",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/users/Daniel",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"users",
+						"Daniel"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "recipeId,desc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Username",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"Daniel\",\n    \"username\": \"AD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/users/Daniel",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"users",
+						"Daniel"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "recipeId,desc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Subscribe meal plan",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/users/Daniel/subscribed/{{planId}}",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"users",
+						"Daniel",
+						"subscribed",
+						"{{planId}}"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "recipeId,desc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Unsubscribe meal plan",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/users/Daniel/subscribed/{{planId}}",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"users",
+						"Daniel",
+						"subscribed",
+						"{{planId}}"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "recipeId,desc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete User",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/users/Daniel",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"users",
+						"Daniel"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "recipeId,desc",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create compoex mealplan",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "c48a2d41-6d2d-4a51-8896-7796eff1728f",
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"postman.setEnvironmentVariable(\"planId\", jsonData.planId);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "user",
+						"value": "{{user}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Healthy Week 2.0\",\n  \"description\": \"More healthy meals for your week\",\n  \"imageURL\": \"https://assets.nhs.uk/prod/images/T_1117_healthy-eating_179013608.width-320.jpg\",\n  \"draft\": false,\n  \"meals\": [\n    {\n      \"day\": \"MONDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": 207\n      }\n    },\n    {\n      \"day\": \"TUESDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": 821\n      }\n    },\n    {\n      \"day\": \"WEDNESDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": 152\n      }\n    },\n    {\n      \"day\": \"THURSDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": 412\n      }\n    },\n    {\n      \"day\": \"FRIDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": 648\n      }\n    },\n    {\n      \"day\": \"SATURDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": 177\n      }\n    },\n    {\n      \"day\": \"SUNDAY\",\n      \"time\": \"LUNCH\",\n      \"recipe\": {\n        \"recipeId\": 713\n      }\n    }\n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{host}}/mealplans",
+					"protocol": "http",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"mealplans"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "cde101e8-a10a-4cda-a409-dcbb7d9f77e1",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "79fe4b5d-d8c4-4fe0-a0b3-d4209e80f94f",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"protocolProfileBehavior": {}
+}
