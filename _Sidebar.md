@@ -4,6 +4,7 @@
 * [Backend](Backend)
 * Sprint
   * [Sprint 1](Sprint_1)
+  * [Sprint 2](Sprint_2)
 * Requirements
   * [Storyboard](Storyboard)
   * [User Stories](User_Stories)
