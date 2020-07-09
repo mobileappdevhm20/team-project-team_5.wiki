@@ -5,6 +5,7 @@
 * Sprint
   * [Sprint 1](Sprint_1)
   * [Sprint 2](Sprint_2)
+  * [Final Sprint/Refinement](Refinement)
 * Requirements
   * [Storyboard](Storyboard)
   * [User Stories](User_Stories)
