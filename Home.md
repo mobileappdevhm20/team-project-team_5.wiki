@@ -19,3 +19,6 @@ Ease your daily cooking with our food planer and schedule
 
 ### Name Brainstorming
 ![Brainstorming](images/Name_Brainstorming.png)
+
+## Presentation
+https://docs.google.com/presentation/d/1WoFE4SKFMnFTBZg4nIb6udW9nLksTDbfpL5yhzirJ00/edit
